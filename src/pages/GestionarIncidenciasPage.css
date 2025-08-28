@@ -1,0 +1,54 @@
+.filtros-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    background-color: var(--bg-color-light);
+    padding: 0.75rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+}
+
+.filtro-btn {
+    flex-grow: 1;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-color: var(--bg-color-lighter);
+    color: var(--text-color-muted);
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filtro-btn:hover {
+    background-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.filtro-btn.activo {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(2, 103, 181, 0.2);
+}
+
+.filtro-count {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.1rem 0.5rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+.filtro-btn.activo .filtro-count {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.no-data-cell {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-color-muted);
+}

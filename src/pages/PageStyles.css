@@ -1,0 +1,488 @@
+.page-container {
+  animation: slideInUp 0.6s ease-out;
+  padding: 1rem;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+/* --- Estilos de Tabla Mejorados y Responsivos --- */
+.table-container {
+  background-color: var(--bg-color-light);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead {
+  background-color: var(--bg-color-lighter);
+}
+
+th {
+  font-weight: 600;
+  color: var(--text-color);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-speed) ease;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: var(--bg-color-lighter);
+}
+
+/* --- Estilos de Formulario Mejorados --- */
+.incidence-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background-color: var(--bg-color-lighter);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(2, 103, 181, 0.3);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary-color);
+}
+
+.switch-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: var(--bg-color-lighter);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.submit-button, .action-button {
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+}
+
+.submit-button {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.submit-button:hover {
+  background-color: var(--primary-color-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(2, 103, 181, 0.2);
+}
+
+/* --- Insignias de Estado con Colores --- */
+.status-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-pendiente { background-color: rgba(255, 149, 0, 0.15); color: var(--warning-color); }
+.status-resuelta { background-color: rgba(52, 199, 89, 0.15); color: var(--success-color); }
+.status-en-proceso { background-color: rgba(0, 122, 255, 0.15); color: var(--info-color); }
+.status-grave { background-color: rgba(255, 59, 48, 0.15); color: var(--danger-color); }
+
+.action-button {
+  background: var(--bg-color-lighter);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  padding: 0.5rem 1rem;
+}
+
+.action-button:hover {
+  background-color: var(--border-color);
+  border-color: #555;
+  transform: translateY(-2px);
+}
+
+/* --- Filtros --- */
+.filtros-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.filtro-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filtro-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.filtro-group select {
+  padding: 0.8rem;
+  background-color: var(--bg-color-lighter);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+/* --- Media Queries para Responsividad --- */
+@media (max-width: 768px) {
+  .page-header h1 { font-size: 1.8rem; }
+  
+  /* Hace que la tabla sea más legible en móvil */
+  table thead { display: none; }
+  table, table tbody, table tr, table td { display: block; width: 100%; }
+  table tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+  }
+  table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+    white-space: normal;
+  }
+  table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 1.5rem;
+    width: calc(50% - 3rem);
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  .filtros-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .switch-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .incidence-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .form-group:last-child,
+  .submit-button {
+    grid-column: span 2;
+  }
+}
+
+/* Agregar estos estilos al final del archivo */
+
+/* Mejoras para la página de gestión */
+.badge {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-select {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color-lighter);
+  color: var(--text-color);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+}
+
+.status-select:hover {
+  border-color: var(--primary-color);
+}
+
+.status-select.status-pendiente {
+  background-color: rgba(255, 149, 0, 0.15);
+  color: var(--warning-color);
+  border-color: rgba(255, 149, 0, 0.3);
+}
+
+.status-select.status-en-proceso {
+  background-color: rgba(0, 122, 255, 0.15);
+  color: var(--info-color);
+  border-color: rgba(0, 122, 255, 0.3);
+}
+
+.status-select.status-resuelta {
+  background-color: rgba(52, 199, 89, 0.15);
+  color: var(--success-color);
+  border-color: rgba(52, 199, 89, 0.3);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.view-button {
+  background-color: var(--info-color);
+  color: white;
+}
+
+.edit-button {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.view-button:hover {
+  background-color: #0066cc;
+}
+
+.edit-button:hover {
+  background-color: var(--primary-color-hover);
+}
+
+/* Mejoras responsivas para la tabla de gestión */
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .status-select {
+    width: 100%;
+  }
+}
+
+/* Mejoras para las tarjetas */
+.card {
+  background-color: var(--bg-color-light);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.card-content {
+  color: var(--text-color-muted);
+}
+
+/* Mejoras para las pestañas */
+.tabs-container {
+  margin-bottom: 2rem;
+}
+
+.tabs {
+  display: flex;
+  background-color: var(--bg-color-lighter);
+  border-radius: 8px;
+  padding: 4px;
+  overflow-x: auto;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: none;
+  background: none;
+  color: var(--text-color-muted);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--transition-speed) ease;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.tabs button.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Mejoras para formularios */
+.incidence-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 992px) {
+  .incidence-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .form-group:last-child,
+  .submit-button {
+    grid-column: span 2;
+  }
+}
+
+/* Mejoras para la visualización en móviles */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 0.5rem;
+  }
+  
+  .card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .tabs {
+    flex-direction: column;
+  }
+  
+  .tabs button {
+    margin-bottom: 4px;
+  }
+  
+  .tabs button:last-child {
+    margin-bottom: 0;
+  }
+}
+/* Agregar al final del archivo */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.description-text {
+  white-space: pre-line;
+  line-height: 1.6;
+  padding: 1rem;
+  background-color: var(--bg-color-lighter);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.back-button {
+  padding: 0.7rem 1.2rem;
+  background: var(--bg-color-lighter);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--transition-speed) ease;
+}
+
+.back-button:hover {
+  background: var(--border-color);
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .header-row {
+    flex-direction: column;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

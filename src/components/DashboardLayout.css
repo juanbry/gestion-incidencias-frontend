@@ -1,0 +1,23 @@
+.content-container {
+  flex-grow: 1;
+  padding: 2rem;
+  margin-left: 60px;
+  transition: all var(--transition-speed) ease;
+  min-height: 100vh;
+}
+
+.content-container.sidebar-expanded {
+  margin-left: 250px;
+}
+
+@media (max-width: 768px) {
+  .content-container {
+    margin-left: 0;
+    padding: 1rem;
+    transition: none;
+  }
+  
+  .content-container.sidebar-expanded {
+    margin-left: 0;
+  }
+}
