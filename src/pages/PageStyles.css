@@ -486,3 +486,423 @@ tbody tr:hover {
     grid-template-columns: 1fr;
   }
 }
+/* Estilos para la búsqueda de alumnos */
+.alumnos-lista {
+  position: absolute;
+  background-color: var(--bg-color-light);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  width: calc(100% - 2rem);
+  z-index: 10;
+  margin-top: 0.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.alumno-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color var(--transition-speed) ease;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.alumno-item:last-child {
+  border-bottom: none;
+}
+
+.alumno-item:hover {
+  background-color: var(--bg-color-lighter);
+}
+
+/* Mejoras para el formulario de incidencias */
+.incidence-form {
+  position: relative;
+}
+
+.form-group {
+  position: relative;
+}
+/* Mensajes de éxito y error */
+.success-message {
+  background-color: rgba(52, 199, 89, 0.15);
+  color: var(--success-color);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(52, 199, 89, 0.3);
+}
+
+.error-message {
+  background-color: rgba(255, 59, 48, 0.15);
+  color: var(--danger-color);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 59, 48, 0.3);
+}
+
+/* Estado Resuelto */
+.status-resuelto {
+  background-color: rgba(52, 199, 89, 0.15);
+  color: var(--success-color);
+  border-color: rgba(52, 199, 89, 0.3);
+}
+
+/* Mejoras para la lista de alumnos */
+.alumno-item.no-results {
+  color: var(--text-color-muted);
+  font-style: italic;
+  cursor: default;
+}
+
+.alumno-item.no-results:hover {
+  background-color: transparent;
+}
+
+/* Loading states */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+/* Estilos para la barra de búsqueda */
+.search-container {
+  margin-bottom: 1rem;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-color-muted);
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 2.5rem;
+  background-color: var(--bg-color-lighter);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(2, 103, 181, 0.3);
+}
+
+.search-results-count {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-color-muted);
+}
+
+.no-results-message {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-color-muted);
+  font-style: italic;
+}
+
+/* Mejoras para la lista de alumnos */
+.alumnos-lista {
+  position: absolute;
+  background-color: var(--bg-color-light);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  width: calc(100% - 2rem);
+  z-index: 10;
+  margin-top: 0.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.alumno-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color var(--transition-speed) ease;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.alumno-item:last-child {
+  border-bottom: none;
+}
+
+.alumno-item:hover {
+  background-color: var(--bg-color-lighter);
+}
+
+.alumno-item.no-results {
+  color: var(--text-color-muted);
+  font-style: italic;
+  cursor: default;
+}
+
+.alumno-item.no-results:hover {
+  background-color: transparent;
+}
+
+/* Estilos para el botón de resolver */
+.resolve-button {
+  background-color: var(--success-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color var(--transition-speed) ease;
+}
+
+.resolve-button:hover {
+  background-color: #2da44e;
+}
+
+/* Ajustes para los botones de acción */
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  text-decoration: none;
+  gap: 0.5rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-color-hover);
+  box-shadow: 0 4px 15px rgba(2, 103, 181, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--bg-color-lighter);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--border-color);
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: #2da44e;
+  box-shadow: 0 4px 15px rgba(52, 199, 89, 0.3);
+}
+
+.btn-warning {
+  background-color: var(--warning-color);
+  color: white;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background-color: #e68600;
+  box-shadow: 0 4px 15px rgba(255, 149, 0, 0.3);
+}
+
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #d03535;
+  box-shadow: 0 4px 15px rgba(255, 59, 48, 0.3);
+}
+
+.btn-info {
+  background-color: var(--info-color);
+  color: white;
+}
+
+.btn-info:hover:not(:disabled) {
+  background-color: #0066cc;
+  box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Botones grandes */
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+/* Botones con iconos */
+.btn-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+}
+
+.resolve-button {
+  composes: btn btn-success btn-sm;
+}
+
+.view-button {
+  composes: btn btn-info btn-sm;
+}
+
+.edit-button {
+  composes: btn btn-warning btn-sm;
+}
+
+.delete-button {
+  composes: btn btn-danger btn-sm;
+}
+
+/* Mejoras para el textarea de notas */
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(2, 103, 181, 0.3);
+}
+/* Estilos para manejo de errores */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem;
+  background-color: var(--bg-color-light);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+}
+
+.error-icon {
+  color: var(--danger-color);
+  margin-bottom: 1rem;
+}
+
+.error-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mejoras para mensajes de error */
+.error-message {
+  background-color: rgba(255, 59, 48, 0.15);
+  color: var(--danger-color);
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  border: 1px solid rgba(255, 59, 48, 0.3);
+  text-align: center;
+}
+
+/* Mejoras para tablas en móviles */
+@media (max-width: 768px) {
+  .error-actions {
+    flex-direction: column;
+  }
+  
+  .error-actions .btn {
+    width: 100%;
+  }
+}

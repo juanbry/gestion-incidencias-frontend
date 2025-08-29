@@ -1,32 +1,104 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './PageStyles.css';
-
-const incidencias = [
-  { id: 'INC001', alumnoId: 'ALU002', tipo: 'Moderada', fecha: '2025-08-26', hora: '08:30', estado: 'Pendiente', descripcion: 'El alumno llegó tarde a clase' },
-  { id: 'INC002', alumnoId: 'ALU004', tipo: 'Leve', fecha: '2025-08-25', hora: '09:15', estado: 'Resuelta', descripcion: 'No trajo el material necesario' },
-  { id: 'INC003', alumnoId: 'N/A', tipo: 'Otro', fecha: '2025-08-24', hora: '10:45', estado: 'En Proceso', descripcion: 'Problema de infraestructura en el aula' },
-  { id: 'INC004', alumnoId: 'ALU001', tipo: 'Grave', fecha: '2025-08-22', hora: '14:20', estado: 'Pendiente', descripcion: 'Falta de respeto a profesor' },
-];
+import { incidenciasService, soporteService } from '../services/api';
+import { RefreshCw, WifiOff } from 'lucide-react';
 
 const GestionarIncidenciasPage = () => {
   const [activeTab, setActiveTab] = useState('Pendiente');
-  const [incidenciasData, setIncidenciasData] = useState(incidencias);
+  const [incidencias, setIncidencias] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [retryCount, setRetryCount] = useState(0);
   const navigate = useNavigate();
 
-  const filteredIncidencias = incidenciasData.filter(inc => inc.estado === activeTab);
+  useEffect(() => {
+    const fetchIncidencias = async () => {
+      try {
+        const data = await incidenciasService.getAll();
+        setIncidencias(data);
+        setError(null);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const handleStatusChange = (id, newStatus) => {
-    setIncidenciasData(prev => 
-      prev.map(inc => 
-        inc.id === id ? { ...inc, estado: newStatus } : inc
-      )
-    );
+    fetchIncidencias();
+  }, [retryCount]);
+
+  const filteredIncidencias = incidencias.filter(inc => inc.estado === activeTab);
+
+  const handleStatusChange = async (id, newStatus) => {
+    try {
+      if (newStatus === 'Resuelto') {
+        await soporteService.resolverIncidencia(id);
+        
+        setIncidencias(prev => 
+          prev.map(inc => 
+            inc.idIncidencia === id ? { ...inc, estado: 'Resuelto' } : inc
+          )
+        );
+      } else {
+        setError('Solo es posible cambiar el estado a "Resuelto" en este momento');
+      }
+    } catch (err) {
+      setError('Error al actualizar el estado: ' + err.message);
+    }
   };
 
   const handleViewDetails = (incidencia) => {
     navigate('/detalle-incidencia', { state: { incidencia } });
   };
+
+  const handleRetry = () => {
+    setLoading(true);
+    setError(null);
+    setRetryCount(prev => prev + 1);
+  };
+
+  if (loading) {
+    return (
+      <div className="page-container">
+        <div className="page-header">
+          <h1>Gestionar Incidencias</h1>
+          <p>Cargando incidencias...</p>
+        </div>
+        <div className="loading-container">
+          <div className="loading-spinner"></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="page-container">
+        <div className="page-header">
+          <h1>Gestionar Incidencias</h1>
+          <p>Error al cargar las incidencias</p>
+        </div>
+        <div className="error-container">
+          <WifiOff size={48} className="error-icon" />
+          <h3>Error de conexión</h3>
+          <p className="error-message">{error}</p>
+          <div className="error-actions">
+            <button onClick={handleRetry} className="btn btn-primary">
+              <RefreshCw size={18} />
+              Reintentar
+            </button>
+            <button 
+              onClick={() => setError(null)} 
+              className="btn btn-secondary"
+            >
+              Usar datos de ejemplo
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="page-container">
@@ -50,8 +122,8 @@ const GestionarIncidenciasPage = () => {
             En Proceso
           </button>
           <button 
-            className={activeTab === 'Resuelta' ? 'active' : ''} 
-            onClick={() => setActiveTab('Resuelta')}
+            className={activeTab === 'Resuelto' ? 'active' : ''} 
+            onClick={() => setActiveTab('Resuelto')}
           >
             Resueltas
           </button>
@@ -69,7 +141,7 @@ const GestionarIncidenciasPage = () => {
               <thead>
                 <tr>
                   <th>ID Incidencia</th>
-                  <th>ID Alumno</th>
+                  <th>Alumno</th>
                   <th>Tipo</th>
                   <th>Fecha</th>
                   <th>Hora</th>
@@ -78,42 +150,46 @@ const GestionarIncidenciasPage = () => {
                 </tr>
               </thead>
               <tbody>
-                {filteredIncidencias.map((inc) => (
-                  <tr key={inc.id}>
-                    <td data-label="ID Incidencia">{inc.id}</td>
-                    <td data-label="ID Alumno">{inc.alumnoId}</td>
-                    <td data-label="Tipo">{inc.tipo}</td>
-                    <td data-label="Fecha">{inc.fecha}</td>
-                    <td data-label="Hora">{inc.hora}</td>
-                    <td data-label="Estado">
-                      <select 
-                        value={inc.estado} 
-                        onChange={(e) => handleStatusChange(inc.id, e.target.value)}
-                        className={`status-select status-${inc.estado.toLowerCase().replace(' ', '-')}`}
-                      >
-                        <option value="Pendiente">Pendiente</option>
-                        <option value="En Proceso">En Proceso</option>
-                        <option value="Resuelta">Resuelta</option>
-                      </select>
-                    </td>
-                    <td data-label="Acciones">
-                      <div className="action-buttons">
-                        <button 
-                          className="action-button view-button"
-                          onClick={() => handleViewDetails(inc)}
-                        >
-                          Ver
-                        </button>
-                        <button 
-                          className="action-button edit-button"
-                          onClick={() => handleViewDetails(inc)}
-                        >
-                          Editar
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                {filteredIncidencias.map((inc) => {
+                  const fechaCreacion = new Date(inc.fechaCreacion);
+                  const fecha = fechaCreacion.toLocaleDateString();
+                  const hora = fechaCreacion.toLocaleTimeString();
+                  
+                  return (
+                    <tr key={inc.idIncidencia}>
+                      <td data-label="ID Incidencia">{inc.idIncidencia}</td>
+                      <td data-label="Alumno">
+                        {inc.alumno ? `${inc.alumno.nombre} ${inc.alumno.apellidos}` : 'N/A'}
+                      </td>
+                      <td data-label="Tipo">{inc.tipo}</td>
+                      <td data-label="Fecha">{fecha}</td>
+                      <td data-label="Hora">{hora}</td>
+                      <td data-label="Estado">
+                        <span className={`status-badge status-${inc.estado.toLowerCase().replace(' ', '-')}`}>
+                          {inc.estado}
+                        </span>
+                      </td>
+                      <td data-label="Acciones">
+                        <div className="action-buttons">
+                          {inc.estado !== 'Resuelto' && (
+                            <button 
+                              className="btn btn-success btn-sm"
+                              onClick={() => handleStatusChange(inc.idIncidencia, 'Resuelto')}
+                            >
+                              Resolver
+                            </button>
+                          )}
+                          <button 
+                            className="btn btn-info btn-sm"
+                            onClick={() => handleViewDetails(inc)}
+                          >
+                            Ver
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import './PageStyles.css';
+import { soporteService } from '../services/api';
 
 const DetalleIncidenciaPage = () => {
   const { state } = useLocation();
@@ -8,13 +9,16 @@ const DetalleIncidenciaPage = () => {
   const incidencia = state?.incidencia;
   const [estado, setEstado] = useState(incidencia?.estado || '');
   const [notas, setNotas] = useState(incidencia?.notas || '');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState('');
 
   if (!incidencia) {
     return (
       <div className="page-container">
         <div className="page-header">
           <h1>Incidencia no encontrada</h1>
-          <button onClick={() => navigate('/gestionar-incidencias')} className="back-button">
+          <button onClick={() => navigate('/gestionar-incidencias')} className="btn btn-secondary">
             Volver
           </button>
         </div>
@@ -22,12 +26,37 @@ const DetalleIncidenciaPage = () => {
     );
   }
 
-  const handleSave = () => {
-    // Aquí iría la lógica para guardar los cambios
-    console.log('Estado actualizado:', estado);
-    console.log('Notas agregadas:', notas);
-    navigate('/gestionar-incidencias');
+  const handleSave = async () => {
+    setLoading(true);
+    setError('');
+    setSuccess('');
+
+    try {
+      // Solo permitimos cambiar a Resuelto usando el endpoint de Soporte
+      if (estado === 'Resuelto' && incidencia.estado !== 'Resuelto') {
+        await soporteService.resolverIncidencia(incidencia.idIncidencia);
+        setSuccess('Incidencia marcada como resuelta correctamente');
+      } else if (estado !== incidencia.estado) {
+        // Para otros cambios de estado, no hay endpoint, así que mostramos error
+        throw new Error('Solo es posible cambiar el estado a "Resuelto"');
+      } else {
+        // Si no hay cambio de estado, solo mostramos un mensaje
+        setSuccess('No se realizaron cambios');
+      }
+
+      setTimeout(() => {
+        navigate('/gestionar-incidencias');
+      }, 1500);
+    } catch (err) {
+      setError('Error al guardar los cambios: ' + err.message);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  const fechaCreacion = new Date(incidencia.fechaCreacion);
+  const fecha = fechaCreacion.toLocaleDateString();
+  const hora = fechaCreacion.toLocaleTimeString();
 
   return (
     <div className="page-container">
@@ -35,13 +64,16 @@ const DetalleIncidenciaPage = () => {
         <div className="header-row">
           <div>
             <h1>Detalle de Incidencia</h1>
-            <p>ID: {incidencia.id}</p>
+            <p>ID: {incidencia.idIncidencia}</p>
           </div>
-          <button onClick={() => navigate('/gestionar-incidencias')} className="back-button">
+          <button onClick={() => navigate('/gestionar-incidencias')} className="btn btn-secondary">
             Volver
           </button>
         </div>
       </div>
+
+      {error && <div className="error-message">{error}</div>}
+      {success && <div className="success-message">{success}</div>}
 
       <div className="card">
         <div className="card-header">
@@ -50,8 +82,8 @@ const DetalleIncidenciaPage = () => {
         <div className="card-content">
           <div className="form-grid">
             <div className="detail-group">
-              <label>ID del Alumno</label>
-              <p>{incidencia.alumnoId}</p>
+              <label>Alumno</label>
+              <p>{incidencia.alumno ? `${incidencia.alumno.nombre} ${incidencia.alumno.apellidos}` : 'N/A'}</p>
             </div>
 
             <div className="detail-group">
@@ -60,13 +92,8 @@ const DetalleIncidenciaPage = () => {
             </div>
 
             <div className="detail-group">
-              <label>Fecha</label>
-              <p>{incidencia.fecha}</p>
-            </div>
-
-            <div className="detail-group">
-              <label>Hora</label>
-              <p>{incidencia.hora}</p>
+              <label>Fecha de Creación</label>
+              <p>{fecha} a las {hora}</p>
             </div>
 
             <div className="form-group">
@@ -79,7 +106,7 @@ const DetalleIncidenciaPage = () => {
               >
                 <option value="Pendiente">Pendiente</option>
                 <option value="En Proceso">En Proceso</option>
-                <option value="Resuelta">Resuelta</option>
+                <option value="Resuelto">Resuelto</option>
               </select>
             </div>
 
@@ -100,9 +127,21 @@ const DetalleIncidenciaPage = () => {
             </div>
           </div>
 
-          <button onClick={handleSave} className="submit-button">
-            Guardar Cambios
-          </button>
+          <div className="action-buttons">
+            <button 
+              onClick={handleSave} 
+              className="btn btn-primary"
+              disabled={loading}
+            >
+              {loading ? 'Guardando...' : 'Guardar Cambios'}
+            </button>
+            <button 
+              onClick={() => navigate('/gestionar-incidencias')} 
+              className="btn btn-secondary"
+            >
+              Cancelar
+            </button>
+          </div>
         </div>
       </div>
     </div>

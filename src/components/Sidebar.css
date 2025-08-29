@@ -28,6 +28,8 @@
 
 .logo-icon {
   font-size: 1.75rem;
+  min-width: 24px;
+  text-align: center;
 }
 
 .logo-text {
@@ -76,6 +78,15 @@
 
 .nav-item.active:hover {
   background: var(--primary-color-hover);
+}
+
+.nav-item svg {
+  min-width: 22px;
+  transition: transform var(--transition-speed) ease;
+}
+
+.nav-item:hover svg {
+  transform: scale(1.1);
 }
 
 .nav-text {
